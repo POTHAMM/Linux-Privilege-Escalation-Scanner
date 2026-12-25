@@ -116,11 +116,39 @@ python3 remote_audit_gui.py
 
 Enter an IP address or hostname you are authorized to assess, select a scan mode, and start the scan. Nmap must be available in the scanner host's PATH. Some Nmap scan features may require elevated privileges or platform-specific permissions.
 
-## Existing visual evidence
+## Application screenshots and demonstration
 
-The repository currently includes a mitigation-summary dialog capture. Additional full-window screenshots of the local and remote scan interfaces would make the project workflow easier to evaluate.
+The following captures document the two scanner interfaces, representative findings, the summary dialog, mitigation guidance, and the generated HTML report. The lab target identifier has been redacted from the public-facing remote-scan and report captures.
+
+### Remote Nmap-based scanner
+
+The remote scanner presents categorized network-service findings, including the service/port information used by its rule-based assessment.
+
+![Remote scanner findings](screenshots/remote-scanner-findings.webp)
+
+### Local Linux host audit
+
+The local interface displays filesystem and privilege-related indicators identified on the machine running the audit.
+
+![Local host audit results](screenshots/local-host-audit.webp)
+
+### Mitigation guidance
+
+The mitigation dialog presents defensive recommendations associated with selected findings.
 
 ![Privilege audit mitigation summary](screenshots/local.png)
+
+### Scan summary
+
+The summary dialog reports the target scan context, finding-category counts, displayed risk score, and scan duration. These are outputs from the documented lab demonstration, not validated detection-accuracy metrics.
+
+![Remote scan summary](screenshots/scan-summary.webp)
+
+### Exported HTML report
+
+The scanner can export an HTML report containing the scan summary and discovered-port information.
+
+![Generated HTML scan report](screenshots/exported-html-report.webp)
 
 ## Original project documents
 
@@ -134,7 +162,11 @@ The repository currently includes a mitigation-summary dialog capture. Additiona
 ├── privilege_audit_gui.py
 ├── remote_audit_gui.py
 ├── screenshots/
-│   └── local.png
+│   ├── exported-html-report.webp
+│   ├── local-host-audit.webp
+│   ├── local.png
+│   ├── remote-scanner-findings.webp
+│   └── scan-summary.webp
 ├── Pratham_MiniProject_Report_202407020505.pdf
 ├── Pratham_MiniProject_PPT_202407020505.pptx
 └── README.md
